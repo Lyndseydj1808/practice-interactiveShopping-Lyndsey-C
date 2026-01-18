@@ -1,0 +1,153 @@
+<!-- Instructions
+Create a dynamic shopping list application that uses DOM manipulation and event
+handling to add, edit, and remove items from the list. You will practice:
+● Selecting DOM elements using document.getElementById() and
+document.querySelector().
+● Dynamically updating the DOM by adding, modifying, and removing
+elements.
+● Caching DOM elements for efficient code.
+Tasks
+1. HTML Setup:
+Create a basic HTML structure with:
+● An input field for entering new items.
+● A button to add items to the list.
+● An unordered list to display the shopping list items.
+2. Core Features:
+● Add Items:
+○ When the user enters text in the input field and clicks the "Add"
+button, a new list item is added to the.
+○ Each list item should include:
+■ The item text.
+■ A "Remove" button to delete the item.
+■ A "Edit" button to modify the item text.
+● Remove Items:
+○ When the "Remove" button is clicked, the corresponding list item is
+deleted from the.
+● Edit Items:
+○ When the "Edit" button is clicked:
+1
+■ Replace the item text with an input field containing the current
+text.
+■ Change the "Edit" button to a "Save" button.
+■ When "Save" is clicked, update the text with the new input value
+and revert the button back to "Edit" -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Shopping List</title>
+    <link rel="stylesheet" href="interactiveShopping.css">
+  </head>
+  <body>
+    <header>
+      <h1>My Shopping List</h1>
+    </header>
+    <div>
+      <!-- items input w/ add item button-->
+      <label for="item">Item:</label>
+      <input type="text" id="item" name="item" placeholder="Enter item name" />
+      <button onclick="addItem()">Add</button>
+    </div>
+    <div class="items-container">
+      <h2>Items</h2>
+      <ul id="shopping-list"></ul>
+    </div>
+    <script>
+      //create empty array for items
+      let items = [];
+      let editingIndex = null; //tracks which item is being edited
+
+      //createList function
+      function renderList() {
+        const list = document.getElementById("shopping-list");
+        list.innerHTML = "";
+
+        items.forEach((item, index) => {
+          const li = document.createElement("li");
+          li.className = "list-item";
+
+          if (editingIndex === index) {
+        //show input field and save button
+          li.innerHTML = `
+          <input type="text" id="edit-input-${index}" value="${item}" />
+          <button class="save-btn" onclick="saveItem (${index})">Save</button>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+            `;
+           } else {
+            //show normal item with edit button
+            li.innerHTML = `
+        <span>${item}</span>
+        <button class="edit-btn" onclick="editItem(${index})">Edit</button>
+        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+           }
+          list.appendChild(li);
+      });
+    }
+      //addItem function
+      function addItem() {
+        //get the text from the input field
+        const input = document.getElementById("item");
+        const itemText = input.value.trim();
+        //input validaton
+        if (itemText === "") {
+          return "Please enter an item";
+        }
+        //add item to array
+        items.push(itemText);
+
+        //clear the input
+        input.value = "";
+
+        //re-render list
+        renderList();
+      }
+
+      //removeItem
+      function removeItem(index) {
+        items.splice(index, 1);
+        if (editingIndex === index) {
+            editingIndex = null; //clears editing state if item being edited is removed
+        }
+        renderList();
+      }
+
+      //editItem function
+      function editItem(index) {
+        editingIndex = index; //set which item is being edited
+        renderList();//re-render to show input field
+        
+        //focus on the input field after rendering - setTimeout lets the browser finish its current work and then run the focus code.
+        //If you don't use setTimeout the input field might not be ready yet so your focus() could fail
+        setTimeout(() => {
+            document.getElementById(`edit-input-${index}`).focus();
+        }, 0);
+      }
+
+      //saveItem function
+      function saveItem(index) {
+        const input = document.getElementById(`edit-input-${index}`);
+        const newText = input.value.trim();
+
+        //input validation
+        if (input === '') {
+            return ('Item cannot be empty');
+        }
+
+        items[index] = newText;//updates the item in the array
+        editingIndex = null; //stops editing
+        renderList();//re-renders list
+
+      }
+
+       // Allow Enter key to add items
+        document.getElementById('item').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addItem();
+            }
+        });
+    </script>
+  </body>
+</html>

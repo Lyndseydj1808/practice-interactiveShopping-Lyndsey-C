@@ -1,0 +1,159 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #f0f4f8;
+}
+
+/* header styling */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    color: #2c3e50;
+    font-size: 32px;
+    margin: 0;
+}
+
+h2 {
+    color: #34495e;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+/* Input container */
+div > label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"] {
+    width: 70%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    margin-right: 10px;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #bf0aaa;
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Add button */
+button:not([class]) {
+    background-color: #bf0aaa;
+    color: white;
+}
+
+button:not([class]):hover {
+    background-color: #a70d95;
+}
+
+/* Items container */
+.items-container {
+    margin-top: 30px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Shopping list */
+#shopping-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list-item {
+    background-color: #f9f9f9;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid #bf0aaa;
+}
+
+.list-item span {
+    flex: 1;
+    font-size: 16px;
+    color: #333;
+}
+
+.list-item input[type="text"] {
+    flex: 1;
+    margin-right: 10px;
+    width: auto;
+}
+
+/* Edit button */
+.edit-btn {
+    background-color: #2196F3;
+    color: white;
+    padding: 8px 15px;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.edit-btn:hover {
+    background-color: #0b7dda;
+}
+
+/* Save button */
+.save-btn {
+    background-color: #FF9800;
+    color: white;
+    padding: 8px 15px;
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.save-btn:hover {
+    background-color: #e68900;
+}
+
+/* Remove button */
+.remove-btn {
+    background-color: #f44336;
+    color: white;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.remove-btn:hover {
+    background-color: #da190b;
+}
+
+/* Empty list message */
+#shopping-list:empty::before {
+    content: "No items yet. Add your first item above!";
+    display: block;
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-style: italic;
+}
+
